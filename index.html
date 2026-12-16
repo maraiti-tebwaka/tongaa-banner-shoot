@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tongaa banner shoot</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0b3a53">
+<meta name="claude:search" content="A phone-friendly field guide for banner photoshoots at birthdays, weddings and graduations. Pick the event and subject, see an example photo for each pose, tick off poses as you shoot, and read camera settings for open shade, golden hour, indoor window light and night flash. Includes a banner framing guide, gear checklist and questions to ask the client. Works like a photographer's shot list and cheat sheet app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1820);--ink:light-dark(#0f1e27,#e9f1f4);--mute:light-dark(#566872,#9db2bc);--sea:light-dark(#0b3a53,#0f4a69);--teal:light-dark(#1d8399,#3fb3c9);--sun:#f2851f;--card:light-dark(#f2f6f8,#11252f);--line:light-dark(#d7e1e6,#21394594)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(28px,6vw,44px);font-weight:700}
+header p{margin:6px 0 0;color:#bfe0ea;font-size:16px}
+header svg{width:120px;flex:none}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.seg button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:#fff;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#111}
+@media(max-width:480px){header svg{display:none}}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Banner shoot guide</h1>
+   <p>Tongaa Graphics · poses, settings and checklists</p>
+  </div>
+  <svg viewBox="0 0 120 90" aria-hidden="true">
+   <circle cx="60" cy="58" r="26" fill="#f2851f"/>
+   <rect x="0" y="58" width="120" height="32" fill="#1d8399"/>
+   <rect x="0" y="66" width="120" height="3" fill="#3fb3c9"/>
+   <rect x="0" y="76" width="120" height="2" fill="#3fb3c9"/>
+   <path d="M92 60 C94 40 96 30 100 18" stroke="#0a2433" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M100 18 C90 12 80 16 76 24 M100 18 C110 10 118 14 120 20 M100 18 C96 8 88 4 82 6 M100 18 C106 22 112 30 112 36 M100 18 C94 22 88 30 88 36" stroke="#0a2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+ </div>
+ <div class="wrap"><div class="seg" id="events" role="group" aria-label="Event type"></div></div>
+</header>
+
+<style>
+#subs{background:light-dark(#e6f1f4,#0d2b38);padding-block:12px}
+#subs .wrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+#subs button{flex:none;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+#subs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.intro{margin:0 0 4px;color:var(--mute)}
+.intro b{color:var(--ink)}
+</style>
+<nav id="subs" class="band" aria-label="Subject"><div class="wrap" id="sublist"></div></nav>
+
+<style>
+main .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:clamp(22px,3.5vw,28px);margin-bottom:6px}
+.prog{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
+.bar{flex:1;height:10px;border-radius:9px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.prog span{font-weight:600;font-size:15px;white-space:nowrap}
+.grp{margin:18px 0 6px;font-weight:700;font-size:15px;color:var(--teal)}
+.pose{border-radius:14px;background:var(--card);margin-bottom:12px;overflow:hidden}
+.ph{display:block;aspect-ratio:4/3;background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px 12px 4px;align-items:start;cursor:pointer}
+.pl input{width:28px;height:28px;margin:4px 8px;accent-color:var(--sun)}
+.more{padding:0 12px 12px 66px;font-size:13px;color:var(--mute)}
+.more a{color:var(--teal);font-weight:600}
+#poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+#poses .grp{grid-column:1/-1}
+#poses .pose{margin:0}
+.pose h3{font-size:17px;font-weight:600}
+.pose p{margin:3px 0 0;font-size:15px;color:var(--mute)}
+.pose .tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#111;background:var(--sun);border-radius:6px;padding:1px 8px}
+.pose.done h3{text-decoration:line-through;opacity:.6}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tools button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.note{border-left:4px solid var(--sun);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0;font-size:15px;margin:10px 0}
+</style>
+<main class="band">
+ <div class="wrap">
+  <section aria-labelledby="ph">
+   <h2 id="ph">Poses</h2>
+   <p class="intro" id="subintro"></p>
+   <div class="prog"><div class="bar"><i id="barfill"></i></div><span id="count"></span></div>
+   <div id="poses"></div>
+   <div class="tools"><button id="reset" type="button">Clear ticks for this subject</button></div>
+  </section>
+
+  <style>
+  .lights{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+  .lights button{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+  .lights button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+  .set{background:var(--sea);color:#fff;border-radius:16px;padding:16px}
+  .set .when{margin:0 0 12px;color:#bfe0ea;font-size:15px}
+  .dial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .dial div{background:#ffffff14;border-radius:10px;padding:8px 10px}
+  .dial small{display:block;font-size:13px;color:#bfe0ea}
+  .dial b{font-size:20px;font-weight:700}
+  .rows{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+  .rows li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid #ffffff22}
+  .rows li span:first-child{color:#bfe0ea}
+  aside section{margin-bottom:28px}
+  </style>
+  <aside>
+   <section aria-labelledby="sh">
+    <h2 id="sh">Camera settings</h2>
+    <p class="intro">Canon 250D. Pick the light you're shooting in.</p>
+    <div class="lights" id="lights" role="group" aria-label="Light"></div>
+    <div class="set" id="set"></div>
+    <div class="note" id="blur"><b>Avoid pan blur:</b> keep 1/250 s or faster for people. Hold still and squeeze the shutter, don't move the camera while pressing. To follow someone walking, turn your whole body smoothly and keep shooting through the move. The 50mm and 17-40mm have no stabiliser, so brace your elbows or use the tripod for posed groups.</div>
+   </section>
+
+   <style>
+   .frames{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:end}
+   .frames figure{margin:0}
+   .frames svg{width:100%;display:block;border-radius:8px}
+   .frames figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+   </style>
+   <section aria-labelledby="fh">
+    <h2 id="fh">Banner framing</h2>
+    <p class="intro">Leave clean space for the text. Shoot both ways until you know the banner size.</p>
+    <div class="frames">
+     <figure>
+      <svg viewBox="0 0 160 90" role="img" aria-label="Landscape banner: subject on left third, text on right">
+       <rect width="160" height="90" fill="var(--card)" stroke="var(--line)"/>
+       <line x1="53" y1="0" x2="53" y2="90" stroke="var(--line)" stroke-dasharray="3 3"/>
+       <line x1="107" y1="0" x2="107" y2="90" stroke="var(--line)" stroke-dasharray="3 3"/>
+       <circle cx="45" cy="34" r="12" fill="var(--teal)"/>
+       <path d="M25 90 C27 58 63 58 65 90Z" fill="var(--teal)"/>
+       <rect x="84" y="22" width="62" height="10" rx="2" fill="var(--sun)"/>
+       <rect x="84" y="38" width="48" height="6" rx="2" fill="var(--mute)"/>
+       <rect x="84" y="50" width="54" height="6" rx="2" fill="var(--mute)"/>
+       <text x="115" y="80" font-size="8" fill="var(--mute)" text-anchor="middle">text space</text>
+      </svg>
+      <figcaption>Landscape: subject on the left third, eyes on the top third line</figcaption>
+     </figure>
+     <figure>
+      <svg viewBox="0 0 90 140" role="img" aria-label="Portrait banner: text on top, subject lower half">
+       <rect width="90" height="140" fill="var(--card)" stroke="var(--line)"/>
+       <rect x="14" y="14" width="62" height="10" rx="2" fill="var(--sun)"/>
+       <rect x="22" y="30" width="46" height="6" rx="2" fill="var(--mute)"/>
+       <circle cx="45" cy="78" r="14" fill="var(--teal)"/>
+       <path d="M20 140 C22 100 68 100 70 140Z" fill="var(--teal)"/>
+      </svg>
+      <figcaption>Portrait: text on top, subject lower</figcaption>
+     </figure>
+    </div>
+    <div class="note">Plain background behind the subject so the text reads. Shoot a little wider than you think: the printer may trim the edges.</div>
+   </section>
+  </aside>
+ </div>
+</main>
+
+<style>
+.lists .wrap{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.lists{background:var(--card)}
+.lists ul{list-style:none;margin:10px 0 0;padding:0}
+.lists li label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line);font-size:16px}
+.lists input{width:24px;height:24px;flex:none;accent-color:var(--sun)}
+.lists li.done span{text-decoration:line-through;opacity:.6}
+footer{color:var(--mute);font-size:14px}
+</style>
+<section class="band lists" aria-label="Checklists">
+ <div class="wrap">
+  <div><h2>Gear to pack</h2><ul id="gear"></ul></div>
+  <div><h2>Ask the client first</h2><ul id="ask"></ul></div>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Example photos are free stock photos from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, used for pose ideas only: copy the pose, not the photo. Ticks are saved on this phone only. Settings are starting points: check the screen and the histogram after the first few shots.</div></footer>
+
+<script>
+{
+const LIGHT=[
+ {id:'shade',n:'Open shade',when:'Day, under a veranda, tree or building shadow. Face toward the open sky. Your best default.',ap:'f/2.8',sh:'1/250',iso:'100–400',flash:'Off, or fill at −2 bounced',wb:'AWB, fix in Lightroom',lens:'50mm f/1.8'},
+ {id:'gold',n:'Golden hour',when:'About 5:30–6:20 PM in Tarawa. Put the sun behind the subject for a warm rim light.',ap:'f/2–2.8',sh:'1/250',iso:'200–800',flash:'Fill −1 to −2 to light faces',wb:'AWB or Daylight',lens:'50mm f/1.8'},
+ {id:'window',n:'Indoor window',when:'Subject 45° to a big window or open door, light falling across the face.',ap:'f/1.8–2.8',sh:'1/160',iso:'400–1600',flash:'Bounce off ceiling or wall, TTL −1',wb:'AWB',lens:'50mm f/1.8'},
+ {id:'night',n:'Night with flash',when:'Maneaba, party lights or after dark. Mixed light colours.',ap:'f/2.8–4',sh:'1/100–1/160',iso:'800–1600',flash:'Godox bounced TTL, or M 1/8 zoom 50mm+',wb:'AWB, fix in Lightroom',lens:'50mm or 17-40mm'},
+ {id:'group',n:'Big group',when:'Families, bridal parties. Everyone sharp, front to back.',ap:'f/5.6–8',sh:'1/200',iso:'200–800 (1600 at night)',flash:'Fill or bounced, zoom 24mm',wb:'AWB',lens:'17-40mm f/4L on tripod'}
+];
+const EV={
+ birthday:{n:'Birthday',subs:{
+  baby:{n:'1st birthday baby',intro:'<b>20–30 minutes.</b> Baby napped and fed. Parent within arm\'s reach, out of frame. Use 1/500 s once they move.',shoot:'AI Servo + burst',poses:[
+   ['Banner shots first'],
+   ['Sitting and smiling','On a plain cloth, "1" beside him, at his eye level, placed off-centre.',1],
+   ['Hugging the "1"','Hand over the balloon or wooden "1" and wait for the grab.',1],
+   ['Looking up','Shoot slightly from above, parent calls his name from behind you.',1],
+   ['With parents'],
+   ['Kisses on both cheeks','Mum and Dad kiss his cheeks while he looks at the lens.'],
+   ['Lifted high','Dad lifts him up, you shoot from low.'],
+   ['On Mum\'s lap','Calm backup when he gets fussy.'],
+   ['Standing and moving'],
+   ['Holding fingers','Parent holds his hands from behind, crop at the arms.'],
+   ['First steps','Walking toward a parent kneeling behind you. 1/500 s, burst.'],
+   ['Fun and details'],
+   ['Peekaboo laugh','Parent pops out from behind you.'],
+   ['Crawling to you','Lie on the ground at his level.'],
+   ['Tiny feet and hands','Feet, hands on the "1", birthday shoes.']
+  ]},
+  kid:{n:'Child (2–12)',intro:'<b>20–30 minutes.</b> Let them play first. Games get real smiles, "say cheese" doesn\'t.',shoot:'AI Servo + burst',poses:[
+   ['Banner shots first'],
+   ['Standing with number balloons','Balloon held to one side, child on the left third.',1],
+   ['Superhero pose','Hands on hips, chin up, shot from slightly low.',1],
+   ['Big laugh close-up','Tell a silly joke, shoot tight from chest up.',1],
+   ['Action'],
+   ['Jump','Count 1-2-3, shoot at the top. 1/500 s, burst.'],
+   ['Running toward you','Turn with them, keep shooting.'],
+   ['Blowing bubbles','Shoot the moment the bubbles fill the frame.'],
+   ['With family'],
+   ['Swinging with parents','Parents hold both hands and swing.'],
+   ['Hug from behind','Parent kneels and hugs from behind, both faces to camera.'],
+   ['Details'],
+   ['Holding a gift or cake','Hands and smile together.'],
+   ['Outfit details','Shoes, crown, birthday shirt.']
+  ]},
+  adult:{n:'21st / adult',intro:'<b>30–40 minutes.</b> Adults need direction. Show them the pose yourself and praise often.',shoot:'One Shot, eye AF point',poses:[
+   ['Banner shots first'],
+   ['Three-quarter stand','Body turned 45°, face to camera, weight on back foot.',1],
+   ['Holding "21" key or balloons','Prop at chest height, subject on the left third.',1],
+   ['Headshot with clean background','Chest up, f/2, open shade.',1],
+   ['Natural'],
+   ['Walking toward you','Slow walk, looking down then up at you.'],
+   ['Over the shoulder','Back to you, turn the head back and smile.'],
+   ['Sitting on steps','Lean forward, elbows on knees.'],
+   ['Laughing look-away','Ask them to look off and laugh at a friend\'s joke.'],
+   ['With others'],
+   ['With parents','Formal first, then a hug.'],
+   ['Friends group','Tight group, everyone leaning in, shoot at f/5.6.'],
+   ['Details'],
+   ['Outfit, hands, jewellery','Close-ups for the banner background.']
+  ]},
+  elder:{n:'Elder milestone',intro:'<b>20–30 minutes.</b> Keep it seated and calm, give breaks. Dignity first: no awkward poses.',shoot:'One Shot, eye AF point',poses:[
+   ['Banner shots first'],
+   ['Seated portrait','Good chair, hands resting, slight smile. Shoot at eye level.',1],
+   ['With te bau or garland','Garland or flowers on, shot chest up.',1],
+   ['With spouse','Seated together, hands joined.',1],
+   ['Family'],
+   ['Generations line-up','Elder, child, grandchild, great-grandchild side by side.'],
+   ['Grandchildren around','Kids gathered close around the chair.'],
+   ['Holding the Bible','Bible in the lap, hands resting on it.'],
+   ['Details'],
+   ['Hands close-up','Wrinkled hands holding a grandchild\'s hand.'],
+   ['Candid smile','Wait for a story or laugh with family.']
+  ]}
+ }},
+ wedding:{n:'Wedding',subs:{
+  couple:{n:'Couple',intro:'<b>30–45 minutes</b>, best in golden hour. Give them something to do, not just stand.',shoot:'One Shot, AI Servo for walking',poses:[
+   ['Banner shots first'],
+   ['Forehead touch','Eyes closed, faces close, shoot from the side.',1],
+   ['Hug from behind','Groom behind bride, arms around her waist, both to camera.',1],
+   ['Facing and laughing','Hold hands, whisper a joke to each other.',1],
+   ['Movement'],
+   ['Walking hand in hand','Toward you, looking at each other.'],
+   ['Twirl','Groom spins the bride, shoot at 1/500 s.'],
+   ['Gentle dip','Groom dips her back, faces close.'],
+   ['Lagoon and sunset'],
+   ['Silhouette','Expose for the sky, no flash, sun behind them.'],
+   ['Veil shot','Both under the veil, faces close.'],
+   ['Details'],
+   ['Rings on hands','Hands together, rings sharp, f/2.8.'],
+   ['Bouquet held low','Bouquet in focus, couple soft behind.']
+  ]},
+  bride:{n:'Bride',intro:'<b>15–20 minutes</b> before the ceremony. Fix the dress and veil before every frame.',shoot:'One Shot, eye AF point',poses:[
+   ['Banner shots first'],
+   ['Full length','Dress spread out, bouquet at waist.',1],
+   ['Over the shoulder','Back of the dress, face turned to camera.',1],
+   ['Close portrait','Veil framing the face, f/2.',1],
+   ['Natural'],
+   ['Looking out a window','Window light across the face.'],
+   ['Laughing with bridesmaids','Let them talk, shoot candid.'],
+   ['Details'],
+   ['Shoes, rings, te bau','Lay them on a plain surface.']
+  ]},
+  groom:{n:'Groom',intro:'<b>10–15 minutes.</b> Hands are the hard part: give them a job.',shoot:'One Shot, eye AF point',poses:[
+   ['Banner shots first'],
+   ['Hands in pockets lean','Lean on a wall or post, relaxed.',1],
+   ['Fixing the cuff or tie','Look down at the hands, then up at you.',1],
+   ['With groomsmen'],
+   ['V formation','Groom in front, groomsmen behind on each side.'],
+   ['Walking line','All walking toward you, laughing.'],
+   ['Details'],
+   ['Watch, ring, shoes','Close-ups.']
+  ]},
+  family:{n:'Bridal party and family',intro:'<b>Plan the list with the couple.</b> Call the names in order, start with the biggest group.',shoot:'One Shot, f/5.6–8',poses:[
+   ['Banner shots first'],
+   ['Full bridal party','Couple centre, party in a V, 17-40mm.',1],
+   ['Both families together','Tall people at the back, kids at the front.',1],
+   ['Formal groups'],
+   ['Bride\'s family','Couple in the middle.'],
+   ['Groom\'s family','Couple in the middle.'],
+   ['Church elders and pastor','With the couple.'],
+   ['Fun'],
+   ['Jump or cheer','Everyone jumps on 3, 1/500 s, burst.']
+  ]}
+ }},
+ grad:{n:'Graduation',subs:{
+  grad:{n:'Graduate',intro:'<b>20–30 minutes,</b> daytime. Certificate and gown clean and straight.',shoot:'One Shot, eye AF point',poses:[
+   ['Banner shots first'],
+   ['Holding the certificate','At chest height, face to camera, subject on the left third.',1],
+   ['Proud stand','Three-quarter turn, chin up, gown open.',1],
+   ['Headshot with cap','Chest up, f/2, open shade.',1],
+   ['Movement'],
+   ['Cap toss','Throw on 3, 1/500 s, burst.'],
+   ['Walking toward you','Certificate in hand.'],
+   ['Details'],
+   ['Certificate close-up','Name sharp, hands holding it.']
+  ]},
+  gfam:{n:'With family',intro:'<b>10–15 minutes.</b> Graduate always in the centre.',shoot:'One Shot, f/5.6',poses:[
+   ['Banner shots first'],
+   ['With parents','Parents on each side, certificate held up.',1],
+   ['Whole family','Graduate centre, 17-40mm, f/5.6.',1],
+   ['Fun'],
+   ['Parents\' kisses','Parents kiss the graduate\'s cheeks.'],
+   ['Lifted up','Family lifts or hugs the graduate.']
+  ]}
+ }}
+};
+const PH={baby:[35072995,7328294,36701483,4934766,10498196,6392860,12999360,32829827,4934148,7499567,16475067],kid:[7600216,6250901,27908158,13545890,38237316,8913976,11795114,9421807,36725588,30395128],adult:[31085351,18167809,12871465,16420840,12461250,6249757,8727351,20889983,3768884,13456851],elder:[14059031,5864835,6975092,32842395,8317830,34211785,18531787,11106825],couple:[6542491,2111251,4629893,38606526,37591995,40436455,33807743,39532533,7816258,2959192],bride:[38774953,4334411,35536264,23876283,4334407,32666334],groom:[32755464,11213033,34381031,35556980,2919052],family:[6609722,17107458,0,0,0,15964957],grad:[9829305,8283952,9829309,7972745,26536305,12752021],gfam:[18916738,31742584,17023965,7713506]};
+const GEAR=['Canon 250D, 2 charged batteries','Empty SD cards, plus a spare','EF 50mm f/1.8 STM','EF 17-40mm f/4L (groups)','Godox V860III, charged','Tripod','Reflector or white board','Plain backdrop or cloth','Props: number, balloons, toy','Lens cloth'];
+const ASK=['Banner size and layout (landscape or portrait)','Who prints it, and their deadline','Exact name spelling and banner text','Location, and indoor or outside','Outfits and colours','Any Bible verse or wording for the banner'];
+
+let S={ev:'birthday',sub:{birthday:'baby',wedding:'couple',grad:'grad'},light:'shade',ticks:{}};
+try{const s=JSON.parse(localStorage.getItem('tgBanner_v1'));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('tgBanner_v1',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){
+ const ev=EV[S.ev],sk=S.sub[S.ev],sub=ev.subs[sk],key=S.ev+'.'+sk,t=S.ticks[key]||{};
+ $('events').innerHTML=Object.entries(EV).map(([k,v])=>`<button type="button" data-ev="${k}" aria-pressed="${k===S.ev}">${v.n}</button>`).join('');
+ $('sublist').innerHTML=Object.entries(ev.subs).map(([k,v])=>`<button type="button" data-sub="${k}" aria-pressed="${k===sk}">${v.n}</button>`).join('');
+ $('subintro').innerHTML=sub.intro;
+ let i=0,tot=0,done=0;
+ $('poses').innerHTML=sub.poses.map(p=>{
+  if(p.length===1)return `<div class="grp">${esc(p[0])}</div>`;
+  const id='p'+(i++);tot++;const on=!!t[id];if(on)done++;
+  const pid=(PH[sk]||[])[i-1],q=encodeURIComponent(p[0]+' '+sub.n+' photoshoot');
+  const img=pid?`<a class="ph" href="https://www.pexels.com/photo/${pid}/" target="_blank" rel="noopener"><img loading="lazy" alt="Example: ${esc(p[0])}" src="https://images.pexels.com/photos/${pid}/pexels-photo-${pid}.jpeg?auto=compress&cs=tinysrgb&w=480"></a>`:'';
+  return `<div class="pose${on?' done':''}">${img}<label class="pl"><input type="checkbox" data-p="${id}"${on?' checked':''}><span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p>${p[2]?'<span class="tag">Banner pick</span>':''}</span></label><div class="more">${pid?'Photo from Pexels · ':''}More ideas: <a href="https://www.pexels.com/search/${q}/" target="_blank" rel="noopener">Pexels</a> · <a href="https://www.pinterest.com/search/pins/?q=${q}" target="_blank" rel="noopener">Pinterest</a></div></div>`;
+ }).join('');
+ $('count').textContent=done+' of '+tot+' done';
+ $('barfill').style.width=(tot?done/tot*100:0)+'%';
+ $('lights').innerHTML=LIGHT.map(l=>`<button type="button" data-l="${l.id}" aria-pressed="${l.id===S.light}">${l.n}</button>`).join('');
+ const L=LIGHT.find(l=>l.id===S.light)||LIGHT[0];
+ const fast=/baby|kid/.test(sk);
+ $('set').innerHTML=`<p class="when">${esc(L.when)}</p><div class="dial"><div><small>Aperture</small><b>${L.ap}</b></div><div><small>Shutter</small><b>${fast&&L.id!=='night'?'1/250–1/500':L.sh}</b></div><div><small>ISO</small><b>${L.iso}</b></div></div><ul class="rows"><li><span>Mode</span><span>M, or Av with exposure comp</span></li><li><span>Focus</span><span>${esc(sub.shoot)}</span></li><li><span>Flash</span><span>${esc(L.flash)}</span></li><li><span>Lens</span><span>${esc(L.lens)}</span></li><li><span>White bal.</span><span>${esc(L.wb)}</span></li><li><span>File</span><span>RAW</span></li></ul>`;
+ const g=S.ticks.gear||{},a=S.ticks.ask||{};
+ $('gear').innerHTML=GEAR.map((x,j)=>`<li class="${g[j]?'done':''}"><label><input type="checkbox" data-g="${j}"${g[j]?' checked':''}><span>${esc(x)}</span></label></li>`).join('');
+ $('ask').innerHTML=ASK.map((x,j)=>`<li class="${a[j]?'done':''}"><label><input type="checkbox" data-a="${j}"${a[j]?' checked':''}><span>${esc(x)}</span></label></li>`).join('');
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ev){S.ev=b.dataset.ev}
+ else if(b.dataset.sub){S.sub[S.ev]=b.dataset.sub}
+ else if(b.dataset.l){S.light=b.dataset.l}
+ else if(b.id==='reset'){delete S.ticks[S.ev+'.'+S.sub[S.ev]]}
+ else return;
+ save();render();
+});
+document.addEventListener('change',e=>{
+ const c=e.target;let bag,k;
+ if(c.dataset.p){k=c.dataset.p;bag=S.ticks[S.ev+'.'+S.sub[S.ev]]||(S.ticks[S.ev+'.'+S.sub[S.ev]]={})}
+ else if(c.dataset.g){k=c.dataset.g;bag=S.ticks.gear||(S.ticks.gear={})}
+ else if(c.dataset.a){k=c.dataset.a;bag=S.ticks.ask||(S.ticks.ask={})}
+ else return;
+ if(c.checked)bag[k]=1;else delete bag[k];
+ save();render();
+});
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
