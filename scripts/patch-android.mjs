@@ -10,12 +10,22 @@ if (!b64 || !pass) {
   console.error('Missing signing key. Add the KEYSTORE_BASE64 and KEYSTORE_PASSWORD secrets under Settings > Secrets and variables > Actions.');
   process.exit(1);
 }
+// Fingerprint of the real signing key (a hash only; it reveals nothing about the key).
+const EXPECTED = '90519ea072338cff';
+const fp = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 16);
 const clean = b64.replace(/[^A-Za-z0-9+/=]/g, '');
-const key = Buffer.from(clean, 'base64');
-const sha = createHash('sha256').update(key).digest('hex').slice(0, 16);
-console.log(`Signing key from secret: ${clean.length} base64 characters, ${key.length} bytes, fingerprint ${sha}.`);
-if (key[0] !== 0x30 || key.length < 1000) {
-  console.error('KEYSTORE_BASE64 does not hold a valid key (it may be cut short). Paste the whole value again; the expected values are 3596 characters, 2696 bytes, fingerprint 90519ea072338cff.');
+// A pasted secret can pick up a few stray characters at the start or end; find the real key inside it.
+let key = null;
+for (let i = 0; i <= 12 && !key; i++) {
+  for (let j = 0; j <= 12 && !key; j++) {
+    const part = clean.slice(i, clean.length - j);
+    const buf = Buffer.from(part, 'base64');
+    if (fp(buf) === EXPECTED) key = buf;
+  }
+}
+console.log(`Signing key secret: ${clean.length} base64 characters; real key ${key ? 'found' : 'NOT found'}.`);
+if (!key) {
+  console.error(`KEYSTORE_BASE64 does not hold the Banner Shoot signing key (fingerprint ${EXPECTED}). Paste the whole value again.`);
   process.exit(1);
 }
 writeFileSync('android/app/release.keystore', key);
