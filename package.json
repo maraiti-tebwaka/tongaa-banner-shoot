@@ -1,0 +1,22 @@
+{
+  "name": "tongaa-banner-shoot",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tongaa Graphics banner photoshoot guide, as a web app and an Android app",
+  "scripts": {
+    "prepare-www": "node scripts/prepare-www.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "patch-android": "node scripts/patch-android.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/app": "^8.1.1",
+    "@capacitor/app-launcher": "^8.0.0",
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/local-notifications": "^8.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.2",
+    "sharp": "^0.34.0"
+  }
+}

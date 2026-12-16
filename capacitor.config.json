@@ -1,0 +1,14 @@
+{
+  "appId": "ki.tongaa.bannershoot",
+  "appName": "Banner Shoot",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0B3A53"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tongaa",
+      "iconColor": "#F2851F"
+    }
+  }
+}

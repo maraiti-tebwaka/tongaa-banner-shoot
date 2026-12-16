@@ -2,24 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tongaa banner shoot</title>
+<meta name="claude:search" content="A phone-friendly field guide for banner photoshoots at birthdays, weddings and graduations. Pick the event and subject, see an example photo for each pose, tick off poses as you shoot, and read camera settings for open shade, golden hour, indoor window light and night flash. Includes a banner framing guide, gear checklist and questions to ask the client. Works like a photographer's shot list and cheat sheet app.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <meta name="theme-color" content="#0b3a53">
-<meta name="claude:search" content="A phone-friendly field guide for banner photoshoots at birthdays, weddings and graduations. Pick the event and subject, see an example photo for each pose, tick off poses as you shoot, and read camera settings for open shade, golden hour, indoor window light and night flash. Includes a banner framing guide, gear checklist and questions to ask the client. Works like a photographer's shot list and cheat sheet app.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1820);--ink:light-dark(#0f1e27,#e9f1f4);--mute:light-dark(#566872,#9db2bc);--sea:light-dark(#0b3a53,#0f4a69);--teal:light-dark(#1d8399,#3fb3c9);--sun:#f2851f;--card:light-dark(#f2f6f8,#11252f);--line:light-dark(#d7e1e6,#21394594)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Written for old Android web engines too (Chrome 69, e.g. Huawei phones without Google services):
+   no light-dark(), clamp(), aspect-ratio or flex gap. */
+:root{--bg:#ffffff;--ink:#0f1e27;--mute:#566872;--sea:#0b3a53;--teal:#1d8399;--sun:#f2851f;--card:#f2f6f8;--line:#d7e1e6;--subs:#e6f1f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1820;--ink:#e9f1f4;--mute:#9db2bc;--sea:#0f4a69;--teal:#3fb3c9;--card:#11252f;--line:#21394a;--subs:#0d2b38}}
+:root[data-theme=dark]{--bg:#0a1820;--ink:#e9f1f4;--mute:#9db2bc;--sea:#0f4a69;--teal:#3fb3c9;--card:#11252f;--line:#21394a;--subs:#0d2b38}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+body{background:#fff;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,Roboto,system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3{line-height:1.1;margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.band{padding:28px 16px}
+@media(min-width:700px){.band{padding:36px 5vw}}
 .wrap{max-width:1100px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -27,18 +31,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 <body>
 
 <style>
-header{background:var(--sea);color:#fff}
-header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between}
-header h1{font-size:clamp(28px,6vw,44px);font-weight:700}
+header{background:var(--sea);color:#fff;padding-top:max(28px,env(safe-area-inset-top))}
+header .top{display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:30px;font-weight:700}
+@media(min-width:600px){header h1{font-size:42px}}
 header p{margin:6px 0 0;color:#bfe0ea;font-size:16px}
-header svg{width:120px;flex:none}
-.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.seg button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:#fff;font-weight:600}
+header svg{width:120px;flex:none;margin-left:16px}
+.seg{display:flex;flex-wrap:wrap;margin-top:18px}
+.seg button{min-height:44px;padding:8px 18px;margin:0 8px 8px 0;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#111}
 @media(max-width:480px){header svg{display:none}}
 </style>
 <header class="band">
- <div class="wrap">
+ <div class="wrap top">
   <div>
    <h1>Banner shoot guide</h1>
    <p>Tongaa Graphics · poses, settings and checklists</p>
@@ -56,40 +61,39 @@ header svg{width:120px;flex:none}
 </header>
 
 <style>
-#subs{background:light-dark(#e6f1f4,#0d2b38);padding-block:12px}
-#subs .wrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-#subs button{flex:none;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
-#subs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+#subs{background:var(--subs);padding-top:12px;padding-bottom:12px}
+#sublist{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#sublist button{flex:none;min-height:44px;padding:8px 16px;margin-right:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+#sublist button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
 .intro{margin:0 0 4px;color:var(--mute)}
 .intro b{color:var(--ink)}
 </style>
 <nav id="subs" class="band" aria-label="Subject"><div class="wrap" id="sublist"></div></nav>
 
 <style>
-main .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+main .wrap{display:grid;grid-gap:28px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
 @media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
-h2{font-size:clamp(22px,3.5vw,28px);margin-bottom:6px}
-.prog{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
-.bar{flex:1;height:10px;border-radius:9px;background:var(--card);overflow:hidden}
+h2{font-size:24px;margin-bottom:6px}
+.prog{display:flex;align-items:center;margin:10px 0 14px}
+.bar{flex:1;height:10px;border-radius:9px;background:var(--card);overflow:hidden;margin-right:12px}
 .bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
 .prog span{font-weight:600;font-size:15px;white-space:nowrap}
-.grp{margin:18px 0 6px;font-weight:700;font-size:15px;color:var(--teal)}
-.pose{border-radius:14px;background:var(--card);margin-bottom:12px;overflow:hidden}
-.ph{display:block;aspect-ratio:4/3;background:var(--line)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.pl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px 12px 4px;align-items:start;cursor:pointer}
-.pl input{width:28px;height:28px;margin:4px 8px;accent-color:var(--sun)}
-.more{padding:0 12px 12px 66px;font-size:13px;color:var(--mute)}
-.more a{color:var(--teal);font-weight:600}
-#poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-#poses .grp{grid-column:1/-1}
-#poses .pose{margin:0}
+#poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-gap:12px}
+@media(max-width:560px){#poses{grid-template-columns:minmax(0,1fr)}}
+.grp{grid-column:1/-1;margin:10px 0 0;font-weight:700;font-size:15px;color:var(--teal)}
+.pose{border-radius:14px;background:var(--card);overflow:hidden}
+.ph{display:block;position:relative;padding-top:75%;background:var(--line)}
+.ph img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.pl{display:flex;align-items:flex-start;padding:12px 12px 4px;cursor:pointer}
+.pl input{width:28px;height:28px;margin:4px 14px 0 4px;flex:none}
 .pose h3{font-size:17px;font-weight:600}
 .pose p{margin:3px 0 0;font-size:15px;color:var(--mute)}
 .pose .tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#111;background:var(--sun);border-radius:6px;padding:1px 8px}
 .pose.done h3{text-decoration:line-through;opacity:.6}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.tools button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.more{padding:0 12px 12px 58px;font-size:13px;color:var(--mute)}
+.more a{font-weight:600}
+.tools{margin-top:12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
 .note{border-left:4px solid var(--sun);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0;font-size:15px;margin:10px 0}
 </style>
 <main class="band">
@@ -99,22 +103,22 @@ h2{font-size:clamp(22px,3.5vw,28px);margin-bottom:6px}
    <p class="intro" id="subintro"></p>
    <div class="prog"><div class="bar"><i id="barfill"></i></div><span id="count"></span></div>
    <div id="poses"></div>
-   <div class="tools"><button id="reset" type="button">Clear ticks for this subject</button></div>
+   <div class="tools"><button class="btn" id="reset" type="button">Clear ticks for this subject</button></div>
   </section>
 
   <style>
-  .lights{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
-  .lights button{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+  .lights{display:flex;flex-wrap:wrap;margin:8px 0 6px}
+  .lights button{min-height:44px;padding:6px 12px;margin:0 6px 6px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:15px}
   .lights button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
   .set{background:var(--sea);color:#fff;border-radius:16px;padding:16px}
   .set .when{margin:0 0 12px;color:#bfe0ea;font-size:15px}
-  .dial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .dial div{background:#ffffff14;border-radius:10px;padding:8px 10px}
+  .dial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px}
+  .dial div{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px}
   .dial small{display:block;font-size:13px;color:#bfe0ea}
-  .dial b{font-size:20px;font-weight:700}
+  .dial b{font-size:19px;font-weight:700}
   .rows{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
-  .rows li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid #ffffff22}
-  .rows li span:first-child{color:#bfe0ea}
+  .rows li{display:flex;padding:6px 0;border-top:1px solid rgba(255,255,255,.14)}
+  .rows li span:first-child{color:#bfe0ea;width:6.5em;flex:none}
   aside section{margin-bottom:28px}
   </style>
   <aside>
@@ -123,12 +127,14 @@ h2{font-size:clamp(22px,3.5vw,28px);margin-bottom:6px}
     <p class="intro">Canon 250D. Pick the light you're shooting in.</p>
     <div class="lights" id="lights" role="group" aria-label="Light"></div>
     <div class="set" id="set"></div>
-    <div class="note" id="blur"><b>Avoid pan blur:</b> keep 1/250 s or faster for people. Hold still and squeeze the shutter, don't move the camera while pressing. To follow someone walking, turn your whole body smoothly and keep shooting through the move. The 50mm and 17-40mm have no stabiliser, so brace your elbows or use the tripod for posed groups.</div>
+    <div class="note"><b>Avoid pan blur:</b> keep 1/250 s or faster for people. Hold still and squeeze the shutter, don't move the camera while pressing. To follow someone walking, turn your whole body smoothly and keep shooting through the move. The 50mm and 17-40mm have no stabiliser, so brace your elbows or use the tripod for posed groups.</div>
    </section>
 
    <style>
-   .frames{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:end}
+   .frames{display:flex;align-items:flex-end}
    .frames figure{margin:0}
+   .frames figure:first-child{flex:1.6;margin-right:12px}
+   .frames figure:last-child{flex:1}
    .frames svg{width:100%;display:block;border-radius:8px}
    .frames figcaption{font-size:13px;color:var(--mute);margin-top:4px}
    </style>
@@ -138,25 +144,25 @@ h2{font-size:clamp(22px,3.5vw,28px);margin-bottom:6px}
     <div class="frames">
      <figure>
       <svg viewBox="0 0 160 90" role="img" aria-label="Landscape banner: subject on left third, text on right">
-       <rect width="160" height="90" fill="var(--card)" stroke="var(--line)"/>
-       <line x1="53" y1="0" x2="53" y2="90" stroke="var(--line)" stroke-dasharray="3 3"/>
-       <line x1="107" y1="0" x2="107" y2="90" stroke="var(--line)" stroke-dasharray="3 3"/>
-       <circle cx="45" cy="34" r="12" fill="var(--teal)"/>
-       <path d="M25 90 C27 58 63 58 65 90Z" fill="var(--teal)"/>
-       <rect x="84" y="22" width="62" height="10" rx="2" fill="var(--sun)"/>
-       <rect x="84" y="38" width="48" height="6" rx="2" fill="var(--mute)"/>
-       <rect x="84" y="50" width="54" height="6" rx="2" fill="var(--mute)"/>
-       <text x="115" y="80" font-size="8" fill="var(--mute)" text-anchor="middle">text space</text>
+       <rect width="160" height="90" fill="#eef3f5" stroke="#c9d6dc"/>
+       <line x1="53" y1="0" x2="53" y2="90" stroke="#c9d6dc" stroke-dasharray="3 3"/>
+       <line x1="107" y1="0" x2="107" y2="90" stroke="#c9d6dc" stroke-dasharray="3 3"/>
+       <circle cx="45" cy="34" r="12" fill="#1d8399"/>
+       <path d="M25 90 C27 58 63 58 65 90Z" fill="#1d8399"/>
+       <rect x="84" y="22" width="62" height="10" rx="2" fill="#f2851f"/>
+       <rect x="84" y="38" width="48" height="6" rx="2" fill="#8aa0aa"/>
+       <rect x="84" y="50" width="54" height="6" rx="2" fill="#8aa0aa"/>
+       <text x="115" y="80" font-size="8" fill="#566872" text-anchor="middle">text space</text>
       </svg>
       <figcaption>Landscape: subject on the left third, eyes on the top third line</figcaption>
      </figure>
      <figure>
       <svg viewBox="0 0 90 140" role="img" aria-label="Portrait banner: text on top, subject lower half">
-       <rect width="90" height="140" fill="var(--card)" stroke="var(--line)"/>
-       <rect x="14" y="14" width="62" height="10" rx="2" fill="var(--sun)"/>
-       <rect x="22" y="30" width="46" height="6" rx="2" fill="var(--mute)"/>
-       <circle cx="45" cy="78" r="14" fill="var(--teal)"/>
-       <path d="M20 140 C22 100 68 100 70 140Z" fill="var(--teal)"/>
+       <rect width="90" height="140" fill="#eef3f5" stroke="#c9d6dc"/>
+       <rect x="14" y="14" width="62" height="10" rx="2" fill="#f2851f"/>
+       <rect x="22" y="30" width="46" height="6" rx="2" fill="#8aa0aa"/>
+       <circle cx="45" cy="78" r="14" fill="#1d8399"/>
+       <path d="M20 140 C22 100 68 100 70 140Z" fill="#1d8399"/>
       </svg>
       <figcaption>Portrait: text on top, subject lower</figcaption>
      </figure>
@@ -168,13 +174,15 @@ h2{font-size:clamp(22px,3.5vw,28px);margin-bottom:6px}
 </main>
 
 <style>
-.lists .wrap{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .lists{background:var(--card)}
+.lists .wrap{display:grid;grid-gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+@media(max-width:560px){.lists .wrap{grid-template-columns:minmax(0,1fr)}}
 .lists ul{list-style:none;margin:10px 0 0;padding:0}
-.lists li label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line);font-size:16px}
-.lists input{width:24px;height:24px;flex:none;accent-color:var(--sun)}
+.lists li label{display:flex;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line);font-size:16px}
+.lists input{width:24px;height:24px;flex:none;margin:0 10px 0 0}
 .lists li.done span{text-decoration:line-through;opacity:.6}
-footer{color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:14px;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+footer p{margin:0 0 6px}
 </style>
 <section class="band lists" aria-label="Checklists">
  <div class="wrap">
@@ -182,10 +190,32 @@ footer{color:var(--mute);font-size:14px}
   <div><h2>Ask the client first</h2><ul id="ask"></ul></div>
  </div>
 </section>
-<footer class="band"><div class="wrap">Example photos are free stock photos from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, used for pose ideas only: copy the pose, not the photo. Ticks are saved on this phone only. Settings are starting points: check the screen and the histogram after the first few shots.</div></footer>
+<footer class="band"><div class="wrap">
+ <p>Example photos are free stock photos from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, used for pose ideas only: copy the pose, not the photo.</p>
+ <p>Ticks are saved on this phone only. Settings are starting points: check the screen and the histogram after the first few shots.</p>
+ <p id="ver">Web version</p>
+ <button class="btn" id="chk" type="button" hidden>Check for updates</button>
+</div></footer>
+
+<style>
+#upd{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--sea);color:#fff;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s}
+#upd.on{transform:none}
+#upd .wrap{max-width:720px}
+#upd h3{font-size:19px;margin-bottom:4px}
+#upd p{margin:0 0 12px;color:#bfe0ea;font-size:15px}
+#upd .row{display:flex;flex-wrap:wrap}
+#upd button{min-height:44px;padding:8px 18px;margin:0 8px 8px 0;border-radius:10px;border:0;font-weight:600}
+#updGo{background:var(--sun);color:#111}
+#updLater{background:rgba(255,255,255,.12);color:#fff}
+</style>
+<div id="upd" role="dialog" aria-labelledby="updT" aria-hidden="true"><div class="wrap">
+ <h3 id="updT">Update available</h3>
+ <p id="updMsg"></p>
+ <div class="row"><button id="updGo" type="button">Download update</button><button id="updLater" type="button">Later</button></div>
+</div></div>
 
 <script>
-{
+(function(){
 const LIGHT=[
  {id:'shade',n:'Open shade',when:'Day, under a veranda, tree or building shadow. Face toward the open sky. Your best default.',ap:'f/2.8',sh:'1/250',iso:'100–400',flash:'Off, or fill at −2 bounced',wb:'AWB, fix in Lightroom',lens:'50mm f/1.8'},
  {id:'gold',n:'Golden hour',when:'About 5:30–6:20 PM in Tarawa. Put the sun behind the subject for a warm rim light.',ap:'f/2–2.8',sh:'1/250',iso:'200–800',flash:'Fill −1 to −2 to light faces',wb:'AWB or Daylight',lens:'50mm f/1.8'},
@@ -334,57 +364,126 @@ const PH={baby:[35072995,7328294,36701483,4934766,10498196,6392860,12999360,3282
 const GEAR=['Canon 250D, 2 charged batteries','Empty SD cards, plus a spare','EF 50mm f/1.8 STM','EF 17-40mm f/4L (groups)','Godox V860III, charged','Tripod','Reflector or white board','Plain backdrop or cloth','Props: number, balloons, toy','Lens cloth'];
 const ASK=['Banner size and layout (landscape or portrait)','Who prints it, and their deadline','Exact name spelling and banner text','Location, and indoor or outside','Outfits and colours','Any Bible verse or wording for the banner'];
 
-let S={ev:'birthday',sub:{birthday:'baby',wedding:'couple',grad:'grad'},light:'shade',ticks:{}};
-try{const s=JSON.parse(localStorage.getItem('tgBanner_v1'));if(s)S=Object.assign(S,s)}catch(e){}
-const save=()=>{try{localStorage.setItem('tgBanner_v1',JSON.stringify(S))}catch(e){}};
-const $=id=>document.getElementById(id);
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+var REPO='maraiti-tebwaka/tongaa-banner-shoot';
+var CAP=window.Capacitor||null;
+var NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+var PL=(CAP&&CAP.Plugins)||{};
+var BUILD=0,UPD=null;
+
+var S={ev:'birthday',sub:{birthday:'baby',wedding:'couple',grad:'grad'},light:'shade',ticks:{}};
+try{var saved=JSON.parse(localStorage.getItem('tgBanner_v1'));if(saved){for(var k in saved)S[k]=saved[k]}}catch(e){}
+function save(){try{localStorage.setItem('tgBanner_v1',JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pexels(pid){return 'https://images.pexels.com/photos/'+pid+'/pexels-photo-'+pid+'.jpeg?auto=compress&cs=tinysrgb&w=480'}
+function photo(pid){return NATIVE?'photos/'+pid+'.jpg':pexels(pid)}
+function entries(o){return Object.keys(o).map(function(k){return[k,o[k]]})}
 
 function render(){
- const ev=EV[S.ev],sk=S.sub[S.ev],sub=ev.subs[sk],key=S.ev+'.'+sk,t=S.ticks[key]||{};
- $('events').innerHTML=Object.entries(EV).map(([k,v])=>`<button type="button" data-ev="${k}" aria-pressed="${k===S.ev}">${v.n}</button>`).join('');
- $('sublist').innerHTML=Object.entries(ev.subs).map(([k,v])=>`<button type="button" data-sub="${k}" aria-pressed="${k===sk}">${v.n}</button>`).join('');
+ var ev=EV[S.ev],sk=S.sub[S.ev],sub=ev.subs[sk],key=S.ev+'.'+sk,t=S.ticks[key]||{};
+ $('events').innerHTML=entries(EV).map(function(e){return '<button type="button" data-ev="'+e[0]+'" aria-pressed="'+(e[0]===S.ev)+'">'+e[1].n+'</button>'}).join('');
+ $('sublist').innerHTML=entries(ev.subs).map(function(e){return '<button type="button" data-sub="'+e[0]+'" aria-pressed="'+(e[0]===sk)+'">'+e[1].n+'</button>'}).join('');
  $('subintro').innerHTML=sub.intro;
- let i=0,tot=0,done=0;
- $('poses').innerHTML=sub.poses.map(p=>{
-  if(p.length===1)return `<div class="grp">${esc(p[0])}</div>`;
-  const id='p'+(i++);tot++;const on=!!t[id];if(on)done++;
-  const pid=(PH[sk]||[])[i-1],q=encodeURIComponent(p[0]+' '+sub.n+' photoshoot');
-  const img=pid?`<a class="ph" href="https://www.pexels.com/photo/${pid}/" target="_blank" rel="noopener"><img loading="lazy" alt="Example: ${esc(p[0])}" src="https://images.pexels.com/photos/${pid}/pexels-photo-${pid}.jpeg?auto=compress&cs=tinysrgb&w=480"></a>`:'';
-  return `<div class="pose${on?' done':''}">${img}<label class="pl"><input type="checkbox" data-p="${id}"${on?' checked':''}><span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p>${p[2]?'<span class="tag">Banner pick</span>':''}</span></label><div class="more">${pid?'Photo from Pexels · ':''}More ideas: <a href="https://www.pexels.com/search/${q}/" target="_blank" rel="noopener">Pexels</a> · <a href="https://www.pinterest.com/search/pins/?q=${q}" target="_blank" rel="noopener">Pinterest</a></div></div>`;
+ var i=0,tot=0,done=0,ph=PH[sk]||[];
+ $('poses').innerHTML=sub.poses.map(function(p){
+  if(p.length===1)return '<div class="grp">'+esc(p[0])+'</div>';
+  var id='p'+i,pid=ph[i];i++;tot++;var on=!!t[id];if(on)done++;
+  var q=encodeURIComponent(p[0]+' '+sub.n+' photoshoot');
+  var img=pid&&pid!=='0'&&pid!==0?'<a class="ph" href="https://www.pexels.com/photo/'+pid+'/" target="_blank" rel="noopener"><img loading="lazy" alt="Example: '+esc(p[0])+'" src="'+photo(pid)+'" data-pid="'+pid+'"></a>':'';
+  return '<div class="pose'+(on?' done':'')+'">'+img+'<label class="pl"><input type="checkbox" data-p="'+id+'"'+(on?' checked':'')+'><span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>'+(p[2]?'<span class="tag">Banner pick</span>':'')+'</span></label><div class="more">'+(img?'Photo from Pexels · ':'')+'More ideas: <a href="https://www.pexels.com/search/'+q+'/" target="_blank" rel="noopener">Pexels</a> · <a href="https://www.pinterest.com/search/pins/?q='+q+'" target="_blank" rel="noopener">Pinterest</a></div></div>';
  }).join('');
  $('count').textContent=done+' of '+tot+' done';
  $('barfill').style.width=(tot?done/tot*100:0)+'%';
- $('lights').innerHTML=LIGHT.map(l=>`<button type="button" data-l="${l.id}" aria-pressed="${l.id===S.light}">${l.n}</button>`).join('');
- const L=LIGHT.find(l=>l.id===S.light)||LIGHT[0];
- const fast=/baby|kid/.test(sk);
- $('set').innerHTML=`<p class="when">${esc(L.when)}</p><div class="dial"><div><small>Aperture</small><b>${L.ap}</b></div><div><small>Shutter</small><b>${fast&&L.id!=='night'?'1/250–1/500':L.sh}</b></div><div><small>ISO</small><b>${L.iso}</b></div></div><ul class="rows"><li><span>Mode</span><span>M, or Av with exposure comp</span></li><li><span>Focus</span><span>${esc(sub.shoot)}</span></li><li><span>Flash</span><span>${esc(L.flash)}</span></li><li><span>Lens</span><span>${esc(L.lens)}</span></li><li><span>White bal.</span><span>${esc(L.wb)}</span></li><li><span>File</span><span>RAW</span></li></ul>`;
- const g=S.ticks.gear||{},a=S.ticks.ask||{};
- $('gear').innerHTML=GEAR.map((x,j)=>`<li class="${g[j]?'done':''}"><label><input type="checkbox" data-g="${j}"${g[j]?' checked':''}><span>${esc(x)}</span></label></li>`).join('');
- $('ask').innerHTML=ASK.map((x,j)=>`<li class="${a[j]?'done':''}"><label><input type="checkbox" data-a="${j}"${a[j]?' checked':''}><span>${esc(x)}</span></label></li>`).join('');
+ $('lights').innerHTML=LIGHT.map(function(l){return '<button type="button" data-l="'+l.id+'" aria-pressed="'+(l.id===S.light)+'">'+l.n+'</button>'}).join('');
+ var L=LIGHT.filter(function(l){return l.id===S.light})[0]||LIGHT[0];
+ var fast=/baby|kid/.test(sk);
+ $('set').innerHTML='<p class="when">'+esc(L.when)+'</p><div class="dial"><div><small>Aperture</small><b>'+L.ap+'</b></div><div><small>Shutter</small><b>'+(fast&&L.id!=='night'?'1/250–1/500':L.sh)+'</b></div><div><small>ISO</small><b>'+L.iso+'</b></div></div><ul class="rows"><li><span>Mode</span><span>M, or Av with exposure comp</span></li><li><span>Focus</span><span>'+esc(sub.shoot)+'</span></li><li><span>Flash</span><span>'+esc(L.flash)+'</span></li><li><span>Lens</span><span>'+esc(L.lens)+'</span></li><li><span>White bal.</span><span>'+esc(L.wb)+'</span></li><li><span>File</span><span>RAW</span></li></ul>';
+ var g=S.ticks.gear||{},a=S.ticks.ask||{};
+ $('gear').innerHTML=GEAR.map(function(x,j){return '<li class="'+(g[j]?'done':'')+'"><label><input type="checkbox" data-g="'+j+'"'+(g[j]?' checked':'')+'><span>'+esc(x)+'</span></label></li>'}).join('');
+ $('ask').innerHTML=ASK.map(function(x,j){return '<li class="'+(a[j]?'done':'')+'"><label><input type="checkbox" data-a="'+j+'"'+(a[j]?' checked':'')+'><span>'+esc(x)+'</span></label></li>'}).join('');
+ if(NATIVE){[].forEach.call(document.querySelectorAll('#poses img'),function(im){im.onerror=function(){im.onerror=null;im.src=pexels(im.getAttribute('data-pid'))}})}
 }
 
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.ev){S.ev=b.dataset.ev}
- else if(b.dataset.sub){S.sub[S.ev]=b.dataset.sub}
- else if(b.dataset.l){S.light=b.dataset.l}
+function openExternal(url){
+ if(NATIVE&&PL.AppLauncher){PL.AppLauncher.openUrl({url:url}).catch(function(){window.open(url,'_system')})}
+ else window.open(url,'_blank');
+}
+
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a[target=_blank]');
+ if(a&&NATIVE){e.preventDefault();openExternal(a.href);return}
+ var b=e.target.closest('button');if(!b)return;
+ if(b.getAttribute('data-ev')){S.ev=b.getAttribute('data-ev')}
+ else if(b.getAttribute('data-sub')){S.sub[S.ev]=b.getAttribute('data-sub')}
+ else if(b.getAttribute('data-l')){S.light=b.getAttribute('data-l')}
  else if(b.id==='reset'){delete S.ticks[S.ev+'.'+S.sub[S.ev]]}
+ else if(b.id==='updGo'){if(UPD)openExternal(UPD.url);$('updMsg').textContent='Downloading… When it finishes, open the file and tap Install. Install over this app (don\'t uninstall) and your ticks stay.';return}
+ else if(b.id==='updLater'){hideUpd();return}
+ else if(b.id==='chk'){b.textContent='Checking…';checkUpdate(true);return}
  else return;
  save();render();
 });
-document.addEventListener('change',e=>{
- const c=e.target;let bag,k;
- if(c.dataset.p){k=c.dataset.p;bag=S.ticks[S.ev+'.'+S.sub[S.ev]]||(S.ticks[S.ev+'.'+S.sub[S.ev]]={})}
- else if(c.dataset.g){k=c.dataset.g;bag=S.ticks.gear||(S.ticks.gear={})}
- else if(c.dataset.a){k=c.dataset.a;bag=S.ticks.ask||(S.ticks.ask={})}
+document.addEventListener('change',function(e){
+ var c=e.target,bag,k,sk=S.ev+'.'+S.sub[S.ev];
+ if(c.getAttribute('data-p')){k=c.getAttribute('data-p');bag=S.ticks[sk]||(S.ticks[sk]={})}
+ else if(c.getAttribute('data-g')){k=c.getAttribute('data-g');bag=S.ticks.gear||(S.ticks.gear={})}
+ else if(c.getAttribute('data-a')){k=c.getAttribute('data-a');bag=S.ticks.ask||(S.ticks.ask={})}
  else return;
  if(c.checked)bag[k]=1;else delete bag[k];
  save();render();
 });
-render();
-if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ---------- Updates (Android app only) ---------- */
+function showUpd(){var u=$('upd');u.className='on';u.setAttribute('aria-hidden','false')}
+function hideUpd(){var u=$('upd');u.className='';u.setAttribute('aria-hidden','true')}
+function notifyOnce(n){
+ var seen=0;try{seen=+localStorage.getItem('tgBanner_notified')||0}catch(e){}
+ if(seen>=n||!PL.LocalNotifications)return;
+ try{localStorage.setItem('tgBanner_notified',String(n))}catch(e){}
+ var LN=PL.LocalNotifications;
+ LN.requestPermissions().then(function(p){
+  if(p&&p.display!=='granted')return;
+  return LN.schedule({notifications:[{id:n,title:'Banner Shoot update ready',body:'Build '+n+' is out. Tap to download it.'}]});
+ }).catch(function(){});
 }
+function checkUpdate(manual){
+ if(!NATIVE||!BUILD)return;
+ if(navigator.onLine===false){if(manual)$('chk').textContent='No internet. Try again later';return}
+ fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+ .then(function(r){return r.ok?r.json():null})
+ .then(function(j){
+  if(!j)throw 0;
+  var n=+String(j.tag_name||'').replace(/\D/g,'')||0;
+  var apk=(j.assets||[]).filter(function(a){return /\.apk$/i.test(a.name)})[0];
+  if(n>BUILD&&apk){
+   UPD={n:n,url:apk.browser_download_url};
+   var note=String(j.body||'').split('\n').filter(function(l){return l.trim()})[0]||'';
+   $('updT').textContent='Update available: build '+n;
+   $('updMsg').textContent=(note?note+' ':'')+'You have build '+BUILD+'.';
+   showUpd();notifyOnce(n);
+   if(manual)$('chk').textContent='Check for updates';
+  }else if(manual){$('chk').textContent='You have the newest build ✓'}
+ })
+ .catch(function(){if(manual)$('chk').textContent='Could not check. Try again later'});
+}
+
+render();
+
+if(NATIVE){
+ fetch('build.json').then(function(r){return r.json()}).then(function(b){
+  BUILD=+b.build||0;
+  $('ver').textContent='Android app · build '+BUILD;
+  $('chk').hidden=false;
+  checkUpdate(false);
+ }).catch(function(){});
+ window.addEventListener('online',function(){checkUpdate(false)});
+ if(PL.App)PL.App.addListener('appStateChange',function(s){if(s&&s.isActive)checkUpdate(false)});
+ if(PL.LocalNotifications)PL.LocalNotifications.addListener('localNotificationActionPerformed',function(){if(UPD)showUpd();else checkUpdate(false)});
+}else if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
+ navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+})();
 </script>
 </body>
 </html>

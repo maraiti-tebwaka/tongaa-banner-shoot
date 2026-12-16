@@ -1,0 +1,3 @@
+Now an Android app: works offline with all pose photos, and tells you when a new build is out.
+
+Install this APK over the old one. Your ticks stay because every build is signed with the same key.
