@@ -1,0 +1,74 @@
+# Builds the Banner Shoot Android app in the cloud, for free, every time the app changes.
+# The APK appears under Releases. Installed apps see the new release and offer the update.
+name: Build Android app
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Prepare the app files and offline photos
+        run: node scripts/prepare-www.mjs
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+
+      - name: Make the Android project
+        run: npx cap add android
+
+      - name: App icons
+        run: node scripts/make-icons.mjs
+
+      - name: Version and signing key
+        run: node scripts/patch-android.mjs
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+
+      - name: Copy into the Android project
+        run: npx cap sync android
+
+      - name: Build the APK
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Name the APK
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/*.apk "out/BannerShoot-${{ github.run_number }}.apk"
+
+      - name: Publish as a release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Banner Shoot build ${{ github.run_number }}
+          body_path: release-notes.txt
+          files: out/*.apk
